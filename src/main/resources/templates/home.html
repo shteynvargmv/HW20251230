@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Countries</title>
+</head>
+<body>
+
+<div th:each="country : ${countries}">
+    <h1 th:text="${country.getName()}"></h1>
+    <div th:style="'margin-left: 20px'">
+        <h2 th:text="'   Население: ' + ${country.getPopulation()} + ' человек'"></h2>
+        <table>
+            <tr>
+                <th th:style="'text-align: left'">Город</th>
+                <th th:style="'text-align: left'">Площадь, км²</th>
+            </tr>
+            <tr th:each="city : ${country.getCities()}">
+                <td th:text="${city.getName()}"></td>
+                <td th:text="${city.getArea()}"></td>
+            </tr>
+        </table>
+        <br>
+        <div th:each="color,stat : ${country.getFlag().getColors()}">
+            <div th:if="${stat.first}" th:style="'width: 204px; border-top:1px solid black'">
+            </div>
+            <div th:style="'width: 200px; height: ' + ${color.value} + 'px;' +
+        'background-color: ' + ${color.key} + ';'  +
+        'border-right: 2px solid black;' +
+        'border-left: 2px solid black;' +
+        'border-top: 1px solid black;' +
+        'border-bottom: 1px solid black;'">
+            </div>
+            <div th:if="${stat.last}" th:style="'width: 204px; border-bottom:1px solid black'">
+            </div>
+        </div>
+        <br>
+    </div>
+</div>
+</body>
+</html>
